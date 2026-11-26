@@ -1,0 +1,253 @@
+<div id="candleflow-demo">
+  <div class="demo-controls" aria-label="Preview controls">
+    <div class="control-group" role="group" aria-label="Theme">
+      <button type="button" data-control="theme" data-value="light" aria-pressed="true">Light</button>
+      <button type="button" data-control="theme" data-value="dark" aria-pressed="false">Dark</button>
+    </div>
+    <div class="control-group" role="group" aria-label="Orientation">
+      <button type="button" data-control="orientation" data-value="portrait" aria-pressed="true">Portrait</button>
+      <button type="button" data-control="orientation" data-value="landscape" aria-pressed="false">Landscape</button>
+    </div>
+    <div class="control-group" role="group" aria-label="Connection">
+      <button type="button" data-control="connection" data-value="live" aria-pressed="true">Live</button>
+      <button type="button" data-control="connection" data-value="reconnecting" aria-pressed="false">Reconnecting</button>
+      <button type="button" data-control="connection" data-value="offline" aria-pressed="false">Offline</button>
+    </div>
+    <div class="control-group" role="group" aria-label="Material labels"><button type="button" data-control="annotations" data-value="on" aria-pressed="true">Show role pins</button><button type="button" data-control="annotations" data-value="off" aria-pressed="false">Hide</button></div>
+  </div>
+
+  <div class="preview-area viz-dotted-background">
+    <section class="device portrait light show-roles" aria-label="CandleFlow app preview">
+      <div class="app-topbar role-target" data-pin="1">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>CandleFlow</span></div>
+        <span class="mode-label">PAPER TRADING</span>
+      </div>
+
+      <div class="status-message role-target" data-pin="6" aria-live="polite" hidden></div>
+
+      <div class="app-body">
+        <main class="main-pane">
+          <div class="market-heading role-target" data-pin="2">
+            <div><div class="eyebrow">MARKET / BTC · USD</div><h2>Bitcoin <span class="pair">BTC/USD</span></h2></div>
+            <div class="price-block"><div class="price tabular">$94,682.40</div><div class="price-sub"><span class="positive">↑ 2.34% today</span><span class="market-time">Live price</span></div></div>
+          </div>
+
+          <div class="chart-toolbar"><div class="chart-title">Price chart</div><div class="periods role-target" data-pin="3" role="group" aria-label="Chart interval"><button type="button" data-period="1H" aria-pressed="false">1H</button><button type="button" data-period="4H" aria-pressed="true">4H</button><button type="button" data-period="1D" aria-pressed="false">1D</button></div></div>
+          <div class="chart-wrap"><svg class="chart" viewBox="0 0 600 230" preserveAspectRatio="none" role="img" aria-label="Illustrative Bitcoin candlestick chart, trending upward"></svg></div>
+          <div class="chart-foot"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+          <div class="mobile-trade-actions"><button type="button" class="buy-action role-target" data-pin="4" data-open-order="buy">Buy BTC</button><button type="button" class="sell-action" data-open-order="sell">Sell BTC</button></div>
+
+          <div class="mobile-assets">
+            <div class="section-heading"><h3>Portfolio</h3><span>Updated with market price</span></div>
+            <div class="asset-row role-target" data-pin="5"><span>Portfolio value</span><strong class="tabular">$10,284.12</strong></div>
+            <div class="asset-row"><span>USD balance</span><strong class="tabular">$5,550.00</strong></div>
+            <div class="asset-row"><span>BTC holdings</span><strong class="tabular">0.0500 BTC</strong></div>
+          </div>
+        </main>
+
+        <aside class="side-pane">
+          <div class="trade-panel">
+            <div class="section-heading"><h3>Place order</h3><span>Market order · simulated</span></div>
+            <div class="trade-switch" role="group" aria-label="Trade direction"><button type="button" data-side="buy" aria-pressed="true">Buy BTC</button><button type="button" data-side="sell" aria-pressed="false">Sell BTC</button></div>
+            <label class="field-label" for="demo-amount">Amount in USD</label>
+            <div class="amount-field"><span>$</span><input id="demo-amount" type="number" min="0" step="0.01" value="250.00" aria-label="Amount in USD"><span>USD</span></div>
+            <div class="estimate"><span>Estimated BTC</span><strong class="tabular">0.00264 BTC</strong></div>
+            <div class="estimate"><span>Price source</span><strong class="source-value">Live market</strong></div>
+            <button type="button" class="order-button role-target" data-pin="4">Review buy</button>
+            <p class="order-note">No real funds. Orders are stored on this device.</p>
+          </div>
+          <div class="side-assets">
+            <div class="section-heading"><h3>Your portfolio</h3><span>Paper account</span></div>
+            <div class="portfolio-value tabular">$10,284.12</div>
+            <div class="portfolio-change positive">↑ $284.12 total return</div>
+            <div class="asset-row"><span>USD</span><strong class="tabular">$5,550.00</strong></div>
+            <div class="asset-row"><span>BTC</span><strong class="tabular">0.0500</strong></div>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="bottom-nav" aria-label="App navigation"><button type="button" class="active" data-page="market"><span class="nav-icon">▥</span>Market</button><button type="button" data-page="portfolio"><span class="nav-icon">◫</span>Portfolio</button><button type="button" data-page="activity"><span class="nav-icon">≡</span>Activity</button></nav>
+      <div class="order-overlay" hidden><div class="order-sheet"><div class="sheet-top"><h3>Place order</h3><button type="button" class="sheet-close" data-close-order aria-label="Close order">×</button></div><p>Market order · simulated</p><div class="sheet-amount"><span>Amount in USD</span><strong>$250.00</strong></div><div class="sheet-amount"><span>Estimated BTC</span><strong>0.00264 BTC</strong></div><button type="button" class="sheet-confirm">Review buy</button><small>No real funds. Saved on this device.</small></div></div>
+    </section>
+    <div class="role-map" aria-label="Material 3 color role pointers">
+      <div class="role-map-title">Material 3 role map</div>
+      <button type="button" class="role-row" data-focus-role="1"><span class="role-number">1</span><span><strong>surface</strong> + <strong>onSurface</strong><small>App bar fill and brand text</small></span></button>
+      <button type="button" class="role-row" data-focus-role="2"><span class="role-number">2</span><span><strong>background</strong> + <strong>onBackground</strong><small>Market canvas and heading</small></span></button>
+      <button type="button" class="role-row" data-focus-role="3"><span class="role-number">3</span><span><strong>primaryContainer</strong> + <strong>onPrimaryContainer</strong><small>Selected interval</small></span></button>
+      <button type="button" class="role-row" data-focus-role="4"><span class="role-number">4</span><span><strong>primary</strong> + <strong>onPrimary</strong><small>Order action</small></span></button>
+      <button type="button" class="role-row" data-focus-role="5"><span class="role-number">5</span><span><strong>outlineVariant</strong><small>Quiet separators</small></span></button>
+      <button type="button" class="role-row error-row" data-focus-role="6" hidden><span class="role-number">6</span><span><strong>errorContainer</strong> + <strong>onErrorContainer</strong><small>Offline warning</small></span></button>
+      <button type="button" class="role-row reconnect-row" data-focus-role="6" hidden><span class="role-number">6</span><span><strong>tertiaryContainer</strong> + <strong>onTertiaryContainer</strong><small>Reconnecting notice</small></span></button>
+      <div class="role-map-foot">Tap a role to locate it in the preview.</div>
+    </div>
+  </div>
+</div>
+
+<style>
+#candleflow-demo { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #272c2b; }
+#candleflow-demo * { box-sizing: border-box; }
+#candleflow-demo button, #candleflow-demo input { font: inherit; }
+#candleflow-demo .demo-controls { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; padding-right:96px; }
+#candleflow-demo .control-group { display:flex; gap:2px; background:light-dark(#e9ece9,#252b2a); padding:3px; border-radius:8px; }
+#candleflow-demo .control-group button { border:0; background:transparent; color:light-dark(#46514f,#b7c4c0); border-radius:6px; padding:7px 11px; font-size:12px; font-weight:500; cursor:pointer; }
+#candleflow-demo .control-group button[aria-pressed="true"] { background:light-dark(#fff,#414a47); color:light-dark(#182421,#fff); box-shadow:0 1px 3px #00000014; }
+#candleflow-demo .preview-area { min-height:780px; display:flex; flex-wrap:wrap; gap:26px; align-items:flex-start; justify-content:center; padding:18px 10px 42px; overflow:hidden; }
+#candleflow-demo .device { --bg:#f7f8f5; --surface:#fff; --text:#162522; --muted:#76837e; --line:#e4e9e4; --accent:#08775f; --accent-soft:#e6f3ed; --red:#bb5c53; --alert:#fff1df; --alert-line:#f3dcc0; width:390px; height:740px; background:var(--bg); color:var(--text); border:1px solid #dce3dd; border-radius:28px; box-shadow:0 22px 55px #18251f1f; overflow:hidden; display:flex; flex-direction:column; transition:width .25s, height .25s, background .25s; }
+#candleflow-demo .device.dark { --bg:#101816; --surface:#192320; --text:#eef4ed; --muted:#a4b3ab; --line:#2b3a34; --accent:#65d0a9; --accent-soft:#213d32; --red:#e4877a; --alert:#3d3123; --alert-line:#645034; border-color:#34433c; box-shadow:0 22px 55px #00000050; }
+#candleflow-demo .device.light { --on-primary:#fff; --on-primary-container:#07523f; --alert-text:#4d4334; }
+#candleflow-demo .device.dark { --on-primary:#003827; --on-primary-container:#b9ebd1; --alert:#514835; --alert-text:#f1e4c9; }
+#candleflow-demo .device.light.offline { --alert:#ffe9e5; --alert-text:#802f2a; --alert-line:#e7c1b9; }
+#candleflow-demo .device.dark.offline { --alert:#612820; --alert-text:#ffdad3; --alert-line:#7a3930; }
+#candleflow-demo .device.landscape { width:min(100%,800px); height:425px; border-radius:23px; }
+#candleflow-demo .app-topbar { height:58px; min-height:58px; display:flex; justify-content:space-between; align-items:center; padding:0 22px; border-bottom:1px solid var(--line); background:var(--surface); }
+#candleflow-demo .brand { display:flex; gap:9px; align-items:center; font-size:16px; font-weight:600; letter-spacing:-.03em; }
+#candleflow-demo .brand-mark { width:20px; height:20px; display:flex; align-items:end; gap:3px; }
+#candleflow-demo .brand-mark span { width:4px; border-radius:2px; background:var(--accent); }
+#candleflow-demo .brand-mark span:nth-child(1){height:9px} #candleflow-demo .brand-mark span:nth-child(2){height:17px} #candleflow-demo .brand-mark span:nth-child(3){height:12px}
+#candleflow-demo .mode-label { color:var(--muted); font-size:10px; font-weight:600; letter-spacing:.11em; }
+#candleflow-demo .status-message { padding:9px 21px; background:var(--alert); border-bottom:1px solid var(--alert-line); color:var(--alert-text); font-size:12px; line-height:1.35; }
+#candleflow-demo .status-message strong { font-weight:600; }
+#candleflow-demo .app-body { flex:1; min-height:0; overflow:auto; padding:22px; }
+#candleflow-demo .market-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:25px; }
+#candleflow-demo .eyebrow { color:var(--muted); font-size:10px; letter-spacing:.12em; font-weight:600; margin-bottom:5px; }
+#candleflow-demo h2, #candleflow-demo h3, #candleflow-demo p { margin:0; }
+#candleflow-demo h2 { font-size:22px; letter-spacing:-.04em; font-weight:600; white-space:nowrap; }
+#candleflow-demo .pair { color:var(--muted); font-size:12px; letter-spacing:0; font-weight:500; }
+#candleflow-demo .price-block { text-align:right; white-space:nowrap; }
+#candleflow-demo .price { font-size:21px; font-weight:600; letter-spacing:-.04em; }
+#candleflow-demo .price-sub { font-size:11px; margin-top:3px; display:flex; justify-content:flex-end; gap:8px; }
+#candleflow-demo .positive { color:var(--accent); }
+#candleflow-demo .market-time { color:var(--muted); }
+#candleflow-demo .chart-toolbar, #candleflow-demo .section-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#candleflow-demo .chart-title, #candleflow-demo h3 { font-size:14px; font-weight:600; letter-spacing:-.02em; }
+#candleflow-demo .periods { display:flex; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:2px; }
+#candleflow-demo .periods button { border:0; color:var(--muted); background:transparent; padding:4px 8px; border-radius:4px; font-size:11px; cursor:pointer; }
+#candleflow-demo .periods button[aria-pressed="true"] { color:var(--on-primary-container); background:var(--accent-soft); }
+#candleflow-demo .chart-wrap { margin-top:13px; height:190px; }
+#candleflow-demo .chart { width:100%; height:100%; overflow:visible; }
+#candleflow-demo .chart .grid { stroke:var(--line); stroke-width:1; }
+#candleflow-demo .chart .up { stroke:var(--accent); fill:var(--accent); }
+#candleflow-demo .chart .down { stroke:var(--red); fill:var(--red); }
+#candleflow-demo .chart .price-line { stroke:var(--accent); stroke-width:1; stroke-dasharray:4 4; }
+#candleflow-demo .chart .price-tag { fill:var(--accent-soft); }
+#candleflow-demo .chart text { fill:var(--muted); font-size:10px; font-family:inherit; }
+#candleflow-demo .chart .tag-text { fill:var(--accent); font-weight:600; }
+#candleflow-demo .chart-foot { display:flex; justify-content:space-between; color:var(--muted); font-size:10px; margin-top:4px; }
+#candleflow-demo .mobile-assets { margin-top:24px; }
+#candleflow-demo .mobile-trade-actions { display:flex; gap:9px; margin-top:18px; }
+#candleflow-demo .mobile-trade-actions button { flex:1; padding:11px; border-radius:7px; border:1px solid var(--accent); background:var(--accent); color:var(--on-primary); font-size:12px; font-weight:600; cursor:pointer; }
+#candleflow-demo .mobile-trade-actions .sell-action { color:var(--accent); background:transparent; }
+#candleflow-demo .mobile-trade-actions button:disabled { color:var(--muted); background:var(--line); border-color:var(--line); cursor:not-allowed; }
+#candleflow-demo .section-heading { margin-bottom:11px; }
+#candleflow-demo .section-heading > span { color:var(--muted); font-size:11px; }
+#candleflow-demo .asset-row { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding:10px 0; font-size:12px; }
+#candleflow-demo .asset-row span { color:var(--muted); }
+#candleflow-demo .asset-row strong { font-weight:600; }
+#candleflow-demo .side-pane { display:none; }
+#candleflow-demo .bottom-nav { height:61px; min-height:61px; display:flex; justify-content:space-around; border-top:1px solid var(--line); background:var(--surface); }
+#candleflow-demo .bottom-nav button { border:0; background:transparent; color:var(--muted); flex:1; font-size:10px; font-weight:500; cursor:pointer; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; }
+#candleflow-demo .bottom-nav button.active { color:var(--accent); }
+#candleflow-demo .nav-icon { font-size:19px; line-height:1; font-weight:400; }
+#candleflow-demo .device.landscape .app-body { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr); gap:27px; padding:18px 24px; }
+#candleflow-demo .device.landscape .market-heading { margin-bottom:14px; }
+#candleflow-demo .device.landscape .chart-wrap { height:172px; }
+#candleflow-demo .device.landscape .mobile-assets { display:none; }
+#candleflow-demo .device.landscape .mobile-trade-actions { display:none; }
+#candleflow-demo .device.landscape .side-pane { display:block; border-left:1px solid var(--line); padding-left:22px; }
+#candleflow-demo .device.landscape .bottom-nav { display:none; }
+#candleflow-demo .trade-switch { display:flex; background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:3px; margin:14px 0; }
+#candleflow-demo .trade-switch button { flex:1; border:0; border-radius:5px; color:var(--muted); background:transparent; padding:7px; font-size:12px; font-weight:600; cursor:pointer; }
+#candleflow-demo .trade-switch button[aria-pressed="true"] { color:var(--on-primary-container); background:var(--accent-soft); }
+#candleflow-demo .field-label { display:block; font-size:11px; color:var(--muted); margin-bottom:5px; }
+#candleflow-demo .amount-field { display:flex; align-items:center; gap:5px; background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:8px 10px; font-size:13px; }
+#candleflow-demo .amount-field input { width:100%; min-width:0; border:0; outline:none; background:transparent; color:var(--text); font-size:14px; font-weight:600; }
+#candleflow-demo .amount-field span:last-child { color:var(--muted); font-size:11px; }
+#candleflow-demo .estimate { display:flex; justify-content:space-between; gap:8px; font-size:11px; margin-top:10px; }
+#candleflow-demo .estimate span { color:var(--muted); }
+#candleflow-demo .estimate strong { font-weight:600; }
+#candleflow-demo .order-button { width:100%; padding:9px; border:0; border-radius:7px; background:var(--accent); color:var(--on-primary); font-size:12px; font-weight:600; margin-top:14px; cursor:pointer; }
+#candleflow-demo .order-button:disabled { background:var(--line); color:var(--muted); cursor:not-allowed; }
+#candleflow-demo .order-note { font-size:10px; color:var(--muted); text-align:center; margin-top:7px; }
+#candleflow-demo .side-assets { margin-top:22px; }
+#candleflow-demo .portfolio-value { font-size:21px; font-weight:600; letter-spacing:-.03em; }
+#candleflow-demo .portfolio-change { font-size:11px; margin:3px 0 11px; }
+#candleflow-demo .device.offline .chart { opacity:.48; }
+#candleflow-demo .device.offline .price, #candleflow-demo .device.reconnecting .price { color:var(--muted); }
+#candleflow-demo .device.offline .positive, #candleflow-demo .device.reconnecting .positive { color:var(--muted); }
+#candleflow-demo .tabular { font-variant-numeric:tabular-nums; }
+#candleflow-demo .device { position:relative; }
+#candleflow-demo .order-overlay { position:absolute; inset:0; z-index:5; background:#0008; display:flex; align-items:end; }
+#candleflow-demo .order-overlay[hidden] { display:none; }
+#candleflow-demo .order-sheet { width:100%; padding:20px 22px 25px; background:var(--surface); border-radius:20px 20px 0 0; }
+#candleflow-demo .sheet-top { display:flex; justify-content:space-between; align-items:center; }
+#candleflow-demo .sheet-close { background:transparent; border:0; color:var(--muted); font-size:25px; cursor:pointer; }
+#candleflow-demo .order-sheet p, #candleflow-demo .order-sheet small { color:var(--muted); font-size:11px; }
+#candleflow-demo .order-sheet p { margin:3px 0 20px; }
+#candleflow-demo .sheet-amount { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding:12px 0; font-size:13px; }
+#candleflow-demo .sheet-amount span { color:var(--muted); }
+#candleflow-demo .sheet-confirm { width:100%; margin:15px 0 8px; border:0; border-radius:7px; padding:12px; background:var(--accent); color:var(--on-primary); font-weight:600; cursor:pointer; }
+#candleflow-demo .role-map { width:280px; padding:8px 0; color:light-dark(#172520,#eaf2eb); }
+#candleflow-demo .role-map-title { font-size:15px; font-weight:600; margin:0 0 12px 3px; }
+#candleflow-demo .role-row { width:100%; display:flex; text-align:left; align-items:flex-start; gap:10px; padding:10px 4px; background:transparent; color:inherit; border:0; border-bottom:1px solid light-dark(#dce5dd,#344039); cursor:pointer; }
+#candleflow-demo .role-row[hidden] { display:none; }
+#candleflow-demo .role-number { width:22px; height:22px; min-width:22px; display:grid; place-items:center; border-radius:50%; background:light-dark(#dfece4,#294239); color:light-dark(#176a50,#93dfb6); font-size:11px; font-weight:700; }
+#candleflow-demo .role-row strong { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; font-weight:600; }
+#candleflow-demo .role-row small { display:block; color:light-dark(#5d6d62,#aabbaf); font-size:11px; margin-top:3px; }
+#candleflow-demo .role-map-foot { font-size:11px; color:light-dark(#5d6d62,#aabbaf); margin:12px 3px; }
+#candleflow-demo .role-target { position:relative; }
+#candleflow-demo .show-roles .role-target[data-pin]::after { content:attr(data-pin); position:absolute; z-index:4; top:-9px; right:-8px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#f5e4a4; color:#273021; border:2px solid #293a30; font-size:10px; font-weight:700; box-shadow:0 1px 3px #0005; pointer-events:none; }
+#candleflow-demo .show-roles .app-topbar::after { top:18px; right:160px; }
+#candleflow-demo .show-roles .market-heading::after { top:10px; right:52%; }
+#candleflow-demo .show-roles .status-message::after { top:7px; right:10px; }
+#candleflow-demo .show-roles .asset-row::after { top:5px; right:80px; }
+#candleflow-demo .role-target.role-focused { outline:2px solid #d39d30; outline-offset:3px; }
+#candleflow-demo .order-sheet small { display:block; text-align:center; }
+@media (max-width:650px) { #candleflow-demo .preview-area { min-height:760px; padding-left:0; padding-right:0; } #candleflow-demo .device.landscape { width:800px; max-width:none; transform:scale(.49); transform-origin:top center; margin-bottom:-200px; flex-shrink:0; } #candleflow-demo .demo-controls { padding-right:0; } }
+@media (max-width:380px) { #candleflow-demo .device.portrait { transform:scale(.88); transform-origin:top center; flex-shrink:0; margin-bottom:-80px; } }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('candleflow-demo');
+  const device = root.querySelector('.device');
+  const state = { theme:'light', orientation:'portrait', connection:'live', annotations:'on', side:'buy' };
+  const candles = [44,49,45,51,47,53,58,55,62,59,61,65,62,69,72,68,75,70,77,81,78,84,82,88,86,92,90,94,91,97];
+  const svg = root.querySelector('.chart');
+  let chart = '<line class="grid" x1="0" y1="38" x2="600" y2="38"/><line class="grid" x1="0" y1="102" x2="600" y2="102"/><line class="grid" x1="0" y1="166" x2="600" y2="166"/>';
+  candles.forEach((v,i)=>{const previous=i?candles[i-1]:v-4;const x=12+i*17.2;const y1=198-previous*1.52;const y2=198-v*1.52;const top=Math.min(y1,y2);const height=Math.max(3,Math.abs(y2-y1));const type=v>=previous?'up':'down';chart+=`<g class="${type}"><line x1="${x+4}" y1="${top-10}" x2="${x+4}" y2="${top+height+10}" stroke-width="1.2"/><rect x="${x}" y="${top}" width="8" height="${height}" rx=".8"/></g>`;});
+  chart+='<line class="price-line" x1="0" y1="58" x2="535" y2="58"/><rect class="price-tag" x="535" y="47" width="65" height="22" rx="4"/><text class="tag-text" x="542" y="62">94,682</text><text x="544" y="42">95,200</text><text x="544" y="106">94,400</text><text x="544" y="170">93,600</text>';
+  svg.innerHTML=chart;
+  function render(){
+    device.className=`device ${state.orientation} ${state.theme} ${state.connection} ${state.annotations==='on'?'show-roles':''}`;
+    root.querySelectorAll('[data-control]').forEach(b=>b.setAttribute('aria-pressed',String(state[b.dataset.control]===b.dataset.value)));
+    const status=root.querySelector('.status-message');
+    status.hidden=state.connection==='live';
+    status.innerHTML=state.connection==='offline' ? '<strong>No connection.</strong> Showing the last saved market view. Trading is paused until a live price returns.' : '<strong>Reconnecting…</strong> Your balances are available. Trading will resume when the live price returns.';
+    root.querySelector('.error-row').hidden=state.connection!=='offline';
+    root.querySelector('.reconnect-row').hidden=state.connection!=='reconnecting';
+    root.querySelector('.market-time').textContent=state.connection==='live'?'Live price':'Last seen 14:32';
+    root.querySelector('.source-value').textContent=state.connection==='live'?'Live market':'Unavailable';
+    const order=root.querySelector('.order-button');order.disabled=state.connection!=='live';order.textContent=state.connection==='live'?`Review ${state.side}`:'Trading paused';
+    root.querySelectorAll('[data-open-order]').forEach(b=>b.disabled=state.connection!=='live');
+    if(state.connection!=='live')root.querySelector('.order-overlay').hidden=true;
+    root.querySelector('.sheet-confirm').textContent=`Review ${state.side}`;
+    root.querySelectorAll('[data-side]').forEach(b=>b.setAttribute('aria-pressed',String(state.side===b.dataset.side)));
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||!root.contains(b))return;
+    if(b.dataset.control){state[b.dataset.control]=b.dataset.value;render();}
+    if(b.dataset.side){state.side=b.dataset.side;render();}
+    if(b.dataset.openOrder){state.side=b.dataset.openOrder;root.querySelector('.order-overlay').hidden=false;render();}
+    if(b.hasAttribute('data-close-order'))root.querySelector('.order-overlay').hidden=true;
+    if(b.dataset.period){root.querySelectorAll('[data-period]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}
+    if(b.dataset.focusRole){
+      state.annotations='on';render();
+      device.querySelectorAll('.role-focused').forEach(x=>x.classList.remove('role-focused'));
+      const target=[...device.querySelectorAll(`[data-pin="${b.dataset.focusRole}"]`)].find(x=>x.offsetParent!==null);
+      if(target){target.classList.add('role-focused');if(target.closest('.app-body'))target.scrollIntoView({block:'nearest',behavior:'smooth'});}
+    }
+    if(b.dataset.page){root.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));}
+  });
+  render();
+})();
+</script>
