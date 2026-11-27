@@ -7,6 +7,9 @@ import androidx.compose.ui.graphics.Color
 val TradeLossLight = Color(0xFFB7534B)
 val TradeLossDark = Color(0xFFE4877A)
 
+val TopBarLabelDark = Color(0xFF76837E)
+val TopBarLabelLight = Color(0xFFA4B3AB)
+
 internal val CandleFlowLightColorScheme = lightColorScheme(
     primary = Color(0xFF08775F),
     onPrimary = Color(0xFFFFFFFF),

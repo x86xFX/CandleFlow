@@ -1,13 +1,16 @@
 package com.candleflow.app
 
+import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.candleflow.app.ui.components.AppTopBar
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.candleflow.app.ui.screens.HomeScreen
 import com.candleflow.app.ui.theme.CandleFlowTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -15,15 +18,23 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
+        installSplashScreen()
+
+        enableEdgeToEdge(
+            navigationBarStyle = SystemBarStyle.auto(
+                lightScrim = Color.TRANSPARENT,
+                darkScrim = Color.TRANSPARENT
+            )
+        )
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
+
         setContent {
             CandleFlowTheme {
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    topBar = { AppTopBar() }
-                ) { innerPadding ->
-
-                }
+                HomeScreen(modifier = Modifier.fillMaxSize())
             }
         }
     }
