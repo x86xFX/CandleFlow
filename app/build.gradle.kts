@@ -62,6 +62,7 @@ dependencies {
     implementation(ktorLibs.client.okhttp)
     implementation(ktorLibs.client.contentNegotiation)
     implementation(ktorLibs.client.json)
+    implementation(ktorLibs.serialization.kotlinx.json)
     implementation(libs.logback.classic)
 
     implementation(libs.androidx.core.splashscreen)
@@ -69,6 +70,7 @@ dependencies {
     implementation(libs.kotlinx.collections.immutable)
 
     testImplementation(libs.junit)
+    testImplementation(ktorLibs.client.mock)
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
