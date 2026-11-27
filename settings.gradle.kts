@@ -22,5 +22,11 @@ dependencyResolutionManagement {
     }
 }
 
+dependencyResolutionManagement {
+    versionCatalogs {
+        create("ktorLibs").from("io.ktor:ktor-version-catalog:3.6.2")
+    }
+}
+
 rootProject.name = "CandleFlow"
 include(":app")
