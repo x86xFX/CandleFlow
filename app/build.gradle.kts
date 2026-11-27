@@ -38,6 +38,11 @@ android {
     buildFeatures {
         compose = true
     }
+    packaging {
+        resources {
+            excludes += "META-INF/INDEX.LIST"
+        }
+    }
 }
 
 dependencies {
@@ -58,6 +63,10 @@ dependencies {
     implementation(ktorLibs.client.contentNegotiation)
     implementation(ktorLibs.client.json)
     implementation(libs.logback.classic)
+
+    implementation(libs.androidx.core.splashscreen)
+
+    implementation(libs.kotlinx.collections.immutable)
 
     testImplementation(libs.junit)
 
