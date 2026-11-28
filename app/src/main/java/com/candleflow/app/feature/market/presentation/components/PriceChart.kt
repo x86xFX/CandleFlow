@@ -26,6 +26,7 @@ import com.patrykandpatrick.vico.compose.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberAxisGuidelineComponent
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberAxisLabelComponent
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianChartModelProducer
+import com.patrykandpatrick.vico.compose.cartesian.data.CartesianLayerRangeProvider
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianValueFormatter
 import com.patrykandpatrick.vico.compose.cartesian.data.candlestickModel
 import com.patrykandpatrick.vico.compose.cartesian.layer.CandlestickCartesianLayer
@@ -39,6 +40,7 @@ import java.util.Date
 import java.util.Locale
 
 private const val HOUR_MS = 3_600_000L
+private const val VISIBLE_CANDLE_COUNT = 30
 
 @Composable
 fun PriceChart(
@@ -75,7 +77,18 @@ fun PriceChart(
 
         if (candles.isNotEmpty()) {
             val modelProducer = remember { CartesianChartModelProducer() }
-            val orderedCandles = remember(candles) { candles.sortedBy { it.openTime } }
+            val orderedCandles = remember(candles) {
+                candles.sortedBy { it.openTime }.takeLast(VISIBLE_CANDLE_COUNT)
+            }
+            val priceRange = remember(orderedCandles) {
+                val low = orderedCandles.minOf { it.low }.toDouble()
+                val high = orderedCandles.maxOf { it.high }.toDouble()
+                val padding = ((high - low) * 0.12).coerceAtLeast(1.0)
+                CartesianLayerRangeProvider.fixed(
+                    minY = low - padding,
+                    maxY = high + padding
+                )
+            }
 
             LaunchedEffect(orderedCandles) {
                 modelProducer.runTransaction {
@@ -92,14 +105,14 @@ fun PriceChart(
             val rising = CandlestickCartesianLayer.Candle(
                 body = rememberLineComponent(
                     fill = Fill(colors.primary),
-                    thickness = 6.dp
+                    thickness = 8.dp
                 )
             )
 
             val falling = CandlestickCartesianLayer.Candle(
                 body = rememberLineComponent(
                     fill = Fill(colors.error),
-                    thickness = 6.dp
+                    thickness = 8.dp
                 )
             )
 
@@ -110,9 +123,10 @@ fun PriceChart(
                 )
             )
 
-            val timeFormatter = remember {
+            val timeFormatter = remember(currentFilter) {
                 CartesianValueFormatter { _, value, _ ->
-                    SimpleDateFormat("HH:mm", Locale.getDefault())
+                    val pattern = if (currentFilter == HistoryTime.ONE_DAY) "MMM d" else "HH:mm"
+                    SimpleDateFormat(pattern, Locale.getDefault())
                         .format(Date(value.toLong() * HOUR_MS))
                 }
             }
@@ -128,7 +142,8 @@ fun PriceChart(
                             neutral = rising,
                             bearish = falling
                         ),
-                        candleSpacing = 3.dp
+                        candleSpacing = 4.dp,
+                        rangeProvider = priceRange
                     ),
                     endAxis = VerticalAxis.rememberEnd(
                         line = null,
