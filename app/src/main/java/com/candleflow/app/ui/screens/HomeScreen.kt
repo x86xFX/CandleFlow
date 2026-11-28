@@ -13,7 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.candleflow.app.feature.market.MarketScreen
+import com.candleflow.app.feature.market.presentation.MarketRoute
 import com.candleflow.app.ui.components.AppTopBar
 import com.candleflow.app.ui.components.BottomNavigationBar
 import com.candleflow.app.ui.components.BottomTab
@@ -42,7 +42,7 @@ fun HomeScreen(
         ) {
             item {
                 when (selectedTab) {
-                    BottomTab.Market -> MarketScreen()
+                    BottomTab.Market -> MarketRoute()
                     BottomTab.Portfolio -> Text("Portfolio")
                     BottomTab.Activity -> Text("Activity")
                 }
