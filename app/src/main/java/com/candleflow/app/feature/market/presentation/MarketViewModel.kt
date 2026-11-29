@@ -1,6 +1,10 @@
 package com.candleflow.app.feature.market.presentation
 
 import android.icu.text.NumberFormat
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,9 +13,10 @@ import com.candleflow.app.feature.market.domain.usecases.GetCandlesUseCase
 import com.candleflow.app.feature.market.domain.usecases.GetLiveTradePriceUseCase
 import com.candleflow.app.feature.market.presentation.events.MarketUiEvents
 import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
-import com.candleflow.app.feature.market.presentation.models.MarketPreviewUiModel
+import com.candleflow.app.feature.market.presentation.models.MarketLivePriceUiModel
 import com.candleflow.app.feature.market.presentation.models.PriceTrend
 import com.candleflow.app.feature.market.presentation.state.MarketUiState
+import com.candleflow.app.feature.market.presentation.state.TransactionType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
@@ -47,6 +52,8 @@ class MarketViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(MarketUiState(currentFilter = initialFilter))
     val uiState = _uiState.asStateFlow()
 
+    var amount by mutableStateOf(TextFieldState())
+
     private var initialCandleJob: Job? = null
     private var livePriceJob: Job? = null
 
@@ -59,6 +66,7 @@ class MarketViewModel @Inject constructor(
         when (events) {
             is MarketUiEvents.OnChartFilterChange -> onFilterChange(filter = events.time)
             MarketUiEvents.OnSubscribeLivePriceChange -> subscribeLivePriceChanges()
+            is MarketUiEvents.OnOpenTransactionSheet -> onTransactionSheetChange(events.type)
         }
     }
 
@@ -69,32 +77,38 @@ class MarketViewModel @Inject constructor(
             it.copy(
                 currentFilter = filter,
                 candles = persistentListOf(),
-                hasChartError = false
+                isCandleLoading = true,
+                hasCandleError = false
             )
         }
         loadCandles(filter)
     }
 
+    private fun onTransactionSheetChange(type: TransactionType) {
+        _uiState.update {
+            it.copy(
+                isTransactionSheetOpen = true,
+                currentTransactionType = type
+            )
+        }
+    }
+
     private fun loadCandles(filter: HistoryTime) {
         initialCandleJob?.cancel()
         initialCandleJob = viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, hasChartError = false) }
-
+            _uiState.update { it.copy(isCandleLoading = true, hasCandleError = false) }
             getCandlesUseCase(filter).fold(
                 onSuccess = { candles ->
                     _uiState.update {
                         it.copy(
                             candles = candles.toPersistentList(),
-                            isLoading = false
+                            isCandleLoading = false
                         )
                     }
                 },
                 onFailure = {
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            hasChartError = true
-                        )
+                    _uiState.update { state ->
+                        state.copy(isCandleLoading = false, hasCandleError = true)
                     }
                 }
             )
@@ -109,7 +123,7 @@ class MarketViewModel @Inject constructor(
 
                 _uiState.update {
                     it.copy(
-                        preview = it.preview?.copy(
+                        livePrice = it.livePrice?.copy(
                             connectionStatus = MarketConnectionStatus.RECONNECTING
                         )
                     )
@@ -139,7 +153,7 @@ class MarketViewModel @Inject constructor(
 
                 _uiState.update { state ->
                     state.copy(
-                        preview = MarketPreviewUiModel(
+                        livePrice = MarketLivePriceUiModel(
                             priceText = formattedPrice,
                             changeText = changeText,
                             trend = trend,

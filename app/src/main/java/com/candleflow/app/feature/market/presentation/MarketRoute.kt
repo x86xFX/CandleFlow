@@ -16,6 +16,7 @@ fun MarketRoute(modifier: Modifier = Modifier) {
     MarketScreen(
         modifier = modifier,
         uiState = uiState,
+        amount = viewModel.amount,
         onFilterChange = {
             viewModel.onEvent(MarketUiEvents.OnChartFilterChange(it))
         }

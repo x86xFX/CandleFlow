@@ -10,7 +10,7 @@ enum class PriceTrend {
     UP, DOWN, FLAT
 }
 
-data class MarketPreviewUiModel(
+data class MarketLivePriceUiModel(
     val priceText: String,
     val changeText: String,
     val trend: PriceTrend,

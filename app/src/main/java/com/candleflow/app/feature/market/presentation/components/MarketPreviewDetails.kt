@@ -14,13 +14,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
-import com.candleflow.app.feature.market.presentation.models.MarketPreviewUiModel
+import com.candleflow.app.feature.market.presentation.models.MarketLivePriceUiModel
 import com.candleflow.app.feature.market.presentation.models.PriceTrend
 import com.candleflow.app.ui.theme.CandleFlowTheme
+import com.candleflow.app.ui.util.label
 
 @Composable
 fun MarketPreviewDetails(
-    data: MarketPreviewUiModel,
+    data: MarketLivePriceUiModel,
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
@@ -59,7 +60,7 @@ fun MarketPreviewDetails(
             horizontalAlignment = Alignment.End
         ) {
             Text(
-                text = data.priceText,
+                text = "$${data.priceText}",
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 fontWeight = FontWeight.SemiBold,
@@ -101,19 +102,12 @@ fun MarketPreviewDetails(
     }
 }
 
-private val MarketConnectionStatus.label: String
-    get() = when (this) {
-        MarketConnectionStatus.LIVE -> "Live"
-        MarketConnectionStatus.RECONNECTING -> "Reconnecting"
-        MarketConnectionStatus.OFFLINE -> "Offline"
-    }
-
 @Preview(showBackground = true, name = "Market Raising")
 @Composable
 private fun MarketPreviewDetailsRaisingPreview() {
     CandleFlowTheme {
         MarketPreviewDetails(
-            data = MarketPreviewUiModel(
+            data = MarketLivePriceUiModel(
                 priceText = "96,053",
                 changeText = "2.56",
                 trend = PriceTrend.UP,
@@ -128,7 +122,7 @@ private fun MarketPreviewDetailsRaisingPreview() {
 private fun MarketPreviewFallingPreview() {
     CandleFlowTheme {
         MarketPreviewDetails(
-            data = MarketPreviewUiModel(
+            data = MarketLivePriceUiModel(
                 priceText = "96,053",
                 changeText = "2.56",
                 trend = PriceTrend.UP,
