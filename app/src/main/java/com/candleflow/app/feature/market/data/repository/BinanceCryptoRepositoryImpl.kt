@@ -1,7 +1,7 @@
-package com.candleflow.app.feature.market.data.remote
+package com.candleflow.app.feature.market.data.repository
 
 import com.candleflow.app.feature.market.data.remote.dto.BinanceKlineDto
-import com.candleflow.app.feature.market.data.remote.mapper.toMarketCandle
+import com.candleflow.app.feature.market.data.mapper.toMarketCandle
 import com.candleflow.app.feature.market.domain.models.HistoryTime
 import com.candleflow.app.feature.market.domain.models.MarketCandle
 import com.candleflow.app.feature.market.domain.models.MarketTicker

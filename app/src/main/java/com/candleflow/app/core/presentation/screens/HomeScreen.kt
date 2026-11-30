@@ -1,4 +1,4 @@
-package com.candleflow.app.ui.screens
+package com.candleflow.app.core.presentation.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,9 +12,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.candleflow.app.feature.market.presentation.MarketRoute
-import com.candleflow.app.ui.components.AppTopBar
-import com.candleflow.app.ui.components.BottomNavigationBar
-import com.candleflow.app.ui.components.BottomTab
+import com.candleflow.app.core.presentation.components.AppTopBar
+import com.candleflow.app.core.presentation.components.BottomNavigationBar
+import com.candleflow.app.core.presentation.components.BottomTab
 
 @Composable
 fun HomeScreen(

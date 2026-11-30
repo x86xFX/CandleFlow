@@ -22,7 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.candleflow.app.feature.market.presentation.models.MarketLivePriceUiModel
-import com.candleflow.app.ui.util.label
+import com.candleflow.app.core.presentation.util.label
 
 @Composable
 internal fun CurrentPrice(

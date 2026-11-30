@@ -8,14 +8,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.candleflow.app.feature.market.presentation.state.TransactionType
+import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.feature.market.presentation.state.MarketUiState
 
 @Composable
 internal fun OrderSummary(
     currentTransactionType: TransactionType,
-    receiveAmount: String,
+    balanceData: MarketUiState.BalanceData,
     executionPrice: String
 ) {
+    val label = when (currentTransactionType) {
+        TransactionType.BUY -> "BTC you receive"
+        TransactionType.SELL -> "USD you receive"
+    }
+
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             "ORDER SUMMARY",
@@ -23,12 +29,10 @@ internal fun OrderSummary(
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         OrderDetailRow(
-            label = when (currentTransactionType) {
-                TransactionType.BUY -> "BTC you receive"
-                TransactionType.SELL -> "USD you receive"
-            },
-            value = receiveAmount
+            label = label,
+            value = balanceData.receiveAmount.toPlainString()
         )
 
         OrderDetailRow(

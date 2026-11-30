@@ -1,4 +1,4 @@
-package com.candleflow.app.ui.util
+package com.candleflow.app.core.presentation.util
 
 import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
 

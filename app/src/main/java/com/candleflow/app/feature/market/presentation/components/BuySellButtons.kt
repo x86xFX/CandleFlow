@@ -15,12 +15,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.candleflow.app.ui.theme.CandleFlowTheme
+import com.candleflow.app.core.presentation.theme.CandleFlowTheme
+import com.candleflow.app.feature.market.domain.models.TransactionType
 
 @Composable
 fun BuySellButtons(
-    onBuyClicked: () -> Unit,
-    onSellClicked: () -> Unit,
+    onSheetOpen: (type: TransactionType) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
@@ -43,7 +43,7 @@ fun BuySellButtons(
                 disabledContainerColor = colors.outlineVariant,
                 disabledContentColor = colors.onSurfaceVariant
             ),
-            onClick = onBuyClicked
+            onClick = { onSheetOpen(TransactionType.BUY) }
         ) {
             Text(
                 text = buyText,
@@ -64,7 +64,7 @@ fun BuySellButtons(
                 disabledContainerColor = colors.outlineVariant,
                 disabledContentColor = colors.onSurfaceVariant
             ),
-            onClick = onSellClicked
+            onClick = { onSheetOpen(TransactionType.SELL) }
         ) {
             Text(
                 text = sellText,
@@ -82,8 +82,7 @@ fun BuySellButtons(
 private fun BuySellButtonsPreview() {
     CandleFlowTheme {
         BuySellButtons(
-            onBuyClicked = {},
-            onSellClicked = {}
+            onSheetOpen = {}
         )
     }
 }
@@ -93,8 +92,7 @@ private fun BuySellButtonsPreview() {
 private fun BuySellButtonsDisabledPreview() {
     CandleFlowTheme {
         BuySellButtons(
-            onBuyClicked = {},
-            onSellClicked = {},
+            onSheetOpen = {},
             enabled = false
         )
     }

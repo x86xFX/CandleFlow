@@ -1,4 +1,4 @@
-package com.candleflow.app.ui.components
+package com.candleflow.app.core.presentation.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Column
@@ -20,9 +20,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.candleflow.app.R
-import com.candleflow.app.ui.theme.CandleFlowTheme
-import com.candleflow.app.ui.theme.TopBarLabelDark
-import com.candleflow.app.ui.theme.TopBarLabelLight
+import com.candleflow.app.core.presentation.theme.CandleFlowTheme
+import com.candleflow.app.core.presentation.theme.TopBarLabelDark
+import com.candleflow.app.core.presentation.theme.TopBarLabelLight
 
 enum class BottomTab(
     val label: String,

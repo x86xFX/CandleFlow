@@ -1,5 +1,6 @@
 package com.candleflow.app.feature.market.presentation.components.buy_sell_sheet
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,7 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.candleflow.app.feature.market.presentation.state.MarketUiState
-import com.candleflow.app.feature.market.presentation.state.TransactionType
+import com.candleflow.app.feature.market.domain.models.TransactionType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,7 +35,7 @@ fun BuySellSheet(
     amount: TextFieldState,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    onReviewClick: () -> Unit = {}
+    onTransaction: () -> Unit = {}
 ) {
     val colors = MaterialTheme.colorScheme
     val sheetState = rememberBottomSheetState(
@@ -54,7 +55,7 @@ fun BuySellSheet(
             uiState = uiState,
             amount = amount,
             onDismissRequest = onDismissRequest,
-            onReviewClick = onReviewClick
+            onTransaction = onTransaction
         )
     }
 }
@@ -64,7 +65,7 @@ private fun BuySellSheetContent(
     uiState: MarketUiState,
     amount: TextFieldState,
     onDismissRequest: () -> Unit,
-    onReviewClick: () -> Unit
+    onTransaction: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -79,7 +80,7 @@ private fun BuySellSheetContent(
             onDismissRequest = onDismissRequest
         )
 
-        uiState.livePrice?.let { CurrentPrice(data = it) }
+        uiState.liveData?.let { CurrentPrice(data = it) }
 
         AmountEntry(
             uiState = uiState,
@@ -88,22 +89,36 @@ private fun BuySellSheetContent(
             onUseMax = {}
         )
 
-        OrderSummary(
-            currentTransactionType = uiState.currentTransactionType,
-            receiveAmount = "${uiState.receiveAmount}",
-            executionPrice = uiState.livePrice?.priceText ?: ""
-        )
+        val balance = uiState.balancePreview
+
+        AnimatedContent(
+            targetState = balance,
+            contentKey = { it != null },
+        ) { value ->
+            value?.let {
+                OrderSummary(
+                    currentTransactionType = uiState.currentTransactionType,
+                    balanceData = it,
+                    executionPrice = uiState.liveData?.priceText ?: ""
+                )
+            }
+        }
 
         PurchaseSummery(
-            usdBalance = uiState.balancePreview?.currencyAmount.toString(),
-            btcBalance = uiState.balancePreview?.currencyAmount.toString()
+            usdBalance = (balance?.currencyAmount ?: uiState.wallet?.usdBalance)?.toPlainString() ?: "—",
+            btcBalance = (balance?.cryptoAmount ?: uiState.wallet?.btcBalance)?.toPlainString() ?: "—"
         )
+
+        uiState.transactionError?.let { error ->
+            Text(text = error, color = MaterialTheme.colorScheme.error)
+        }
 
         Button(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(46.dp),
-            onClick = onReviewClick,
+            onClick = onTransaction,
+            enabled = balance != null && !uiState.isTransactionSubmitting,
             shape = RoundedCornerShape(8.dp),
             contentPadding = PaddingValues(0.dp),
             colors = ButtonDefaults.buttonColors(
@@ -113,8 +128,8 @@ private fun BuySellSheetContent(
         ) {
             Text(
                 text = when (uiState.currentTransactionType) {
-                    TransactionType.BUY -> "Review buy order"
-                    TransactionType.SELL -> "Review sell order"
+                    TransactionType.BUY -> if (uiState.isTransactionSubmitting) "Buying…" else "Buy order"
+                    TransactionType.SELL -> if (uiState.isTransactionSubmitting) "Selling…" else "Sell order"
                 },
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold

@@ -16,8 +16,8 @@ import androidx.compose.ui.unit.sp
 import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
 import com.candleflow.app.feature.market.presentation.models.MarketLivePriceUiModel
 import com.candleflow.app.feature.market.presentation.models.PriceTrend
-import com.candleflow.app.ui.theme.CandleFlowTheme
-import com.candleflow.app.ui.util.label
+import com.candleflow.app.core.presentation.theme.CandleFlowTheme
+import com.candleflow.app.core.presentation.util.label
 
 @Composable
 fun MarketPreviewDetails(

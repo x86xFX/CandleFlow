@@ -1,4 +1,4 @@
-package com.candleflow.app.ui.theme
+package com.candleflow.app.core.presentation.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -11,7 +11,6 @@ import androidx.compose.ui.platform.LocalContext
 @Composable
 fun CandleFlowTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Opt in explicitly: wallpaper colors would otherwise replace CandleFlow's palette.
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

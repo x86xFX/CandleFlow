@@ -1,4 +1,4 @@
-package com.candleflow.app.ui.components
+package com.candleflow.app.core.presentation.components
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.candleflow.app.ui.theme.CandleFlowTheme
+import com.candleflow.app.core.presentation.theme.CandleFlowTheme
 
 @Composable
 fun Modifier.shimmerEffect(

@@ -1,4 +1,4 @@
-package com.candleflow.app
+package com.candleflow.app.core
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp

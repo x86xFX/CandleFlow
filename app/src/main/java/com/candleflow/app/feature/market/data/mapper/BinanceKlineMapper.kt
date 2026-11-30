@@ -1,4 +1,4 @@
-package com.candleflow.app.feature.market.data.remote.mapper
+package com.candleflow.app.feature.market.data.mapper
 
 import com.candleflow.app.feature.market.data.remote.dto.BinanceKlineDto
 import com.candleflow.app.feature.market.domain.models.MarketCandle

@@ -21,7 +21,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.candleflow.app.feature.market.presentation.state.MarketUiState
-import com.candleflow.app.feature.market.presentation.state.TransactionType
+import com.candleflow.app.feature.market.domain.models.TransactionType
 
 @Composable
 internal fun AmountEntry(
@@ -35,6 +35,10 @@ internal fun AmountEntry(
         TransactionType.BUY -> "USD"
         TransactionType.SELL -> "BTC"
     }
+    val availableBalance = when (uiState.currentTransactionType) {
+        TransactionType.BUY -> uiState.wallet?.usdBalance
+        TransactionType.SELL -> uiState.wallet?.btcBalance
+    }?.toPlainString() ?: "—"
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -81,7 +85,7 @@ internal fun AmountEntry(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Available ${uiState.walletAmount} $transactionItem",
+                text = "Available $availableBalance $transactionItem",
                 fontSize = 11.sp,
                 color = colors.onSurfaceVariant
             )

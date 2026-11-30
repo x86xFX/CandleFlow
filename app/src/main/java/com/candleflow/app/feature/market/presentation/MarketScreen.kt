@@ -8,13 +8,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.candleflow.app.feature.market.domain.models.HistoryTime
+import com.candleflow.app.feature.market.domain.models.TransactionType
 import com.candleflow.app.feature.market.presentation.components.BuySellButtons
 import com.candleflow.app.feature.market.presentation.components.MarketPreviewDetails
 import com.candleflow.app.feature.market.presentation.components.MarketPreviewShimmer
@@ -29,13 +26,13 @@ fun MarketScreen(
     uiState: MarketUiState,
     amount: TextFieldState,
     onFilterChange: (HistoryTime) -> Unit,
+    onTransactionSheetOpen: (type: TransactionType) -> Unit,
+    onTransaction: () -> Unit,
+    onDismissTransactionSheet: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var isOpenBuySellSheet by rememberSaveable { mutableStateOf(false) }
-    var isBuyOrder by rememberSaveable { mutableStateOf(true) }
-
     Column(modifier = modifier.fillMaxSize()) {
-        NetworkStatusSnackBar(status = uiState.livePrice?.connectionStatus)
+        NetworkStatusSnackBar(status = uiState.liveData?.connectionStatus)
 
         Column(
             modifier = modifier
@@ -44,10 +41,10 @@ fun MarketScreen(
                 .padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            if (uiState.livePrice == null) {
+            if (uiState.liveData == null) {
                 MarketPreviewShimmer()
             } else {
-                MarketPreviewDetails(data = uiState.livePrice)
+                MarketPreviewDetails(data = uiState.liveData)
             }
 
             PriceChart(
@@ -58,24 +55,18 @@ fun MarketScreen(
             )
 
             BuySellButtons(
-                onSellClicked = {
-                    isBuyOrder = false
-                    isOpenBuySellSheet = true
-                },
-                onBuyClicked = {
-                    isBuyOrder = true
-                    isOpenBuySellSheet = true
-                },
-                enabled = uiState.livePrice?.connectionStatus == MarketConnectionStatus.LIVE
+                onSheetOpen = { onTransactionSheetOpen(it) },
+                enabled = uiState.liveData?.connectionStatus == MarketConnectionStatus.LIVE
             )
         }
     }
 
-    if (isOpenBuySellSheet) {
+    if (uiState.isTransactionSheetOpen) {
         BuySellSheet(
             uiState = uiState,
             amount = amount,
-            onDismissRequest = { isOpenBuySellSheet = false }
+            onDismissRequest = onDismissTransactionSheet,
+            onTransaction = onTransaction
         )
     }
 }

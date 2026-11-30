@@ -19,6 +19,15 @@ fun MarketRoute(modifier: Modifier = Modifier) {
         amount = viewModel.amount,
         onFilterChange = {
             viewModel.onEvent(MarketUiEvents.OnChartFilterChange(it))
+        },
+        onDismissTransactionSheet = {
+            viewModel.onEvent(MarketUiEvents.OnDismissTransactionSheet)
+        },
+        onTransactionSheetOpen = {
+            viewModel.onEvent(MarketUiEvents.OnOpenTransactionSheet(it))
+        },
+        onTransaction = {
+            viewModel.onEvent(MarketUiEvents.OnTransaction)
         }
     )
 }

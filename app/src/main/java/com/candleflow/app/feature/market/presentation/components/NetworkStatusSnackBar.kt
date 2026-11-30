@@ -18,8 +18,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
-import com.candleflow.app.ui.util.alertDescription
-import com.candleflow.app.ui.util.alertLabel
+import com.candleflow.app.core.presentation.util.alertDescription
+import com.candleflow.app.core.presentation.util.alertLabel
 
 @Composable
 fun NetworkStatusSnackBar(

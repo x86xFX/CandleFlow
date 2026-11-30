@@ -1,4 +1,4 @@
-package com.candleflow.app.ui.theme
+package com.candleflow.app.core.presentation.theme
 
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme

@@ -1,4 +1,4 @@
-package com.candleflow.app
+package com.candleflow.app.core
 
 import android.graphics.Color
 import android.os.Build
@@ -10,8 +10,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.candleflow.app.ui.screens.HomeScreen
-import com.candleflow.app.ui.theme.CandleFlowTheme
+import com.candleflow.app.core.presentation.screens.HomeScreen
+import com.candleflow.app.core.presentation.theme.CandleFlowTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.candleflow.app.ui.components.shimmerEffect
+import com.candleflow.app.core.presentation.components.shimmerEffect
 
 @Composable
 fun MarketPreviewShimmer(modifier: Modifier = Modifier) {
