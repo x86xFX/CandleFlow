@@ -1,4 +1,4 @@
-package com.candleflow.app.ui.theme
+package com.candleflow.app.core.presentation.theme
 
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -6,6 +6,9 @@ import androidx.compose.ui.graphics.Color
 
 val TradeLossLight = Color(0xFFB7534B)
 val TradeLossDark = Color(0xFFE4877A)
+
+val TopBarLabelDark = Color(0xFF76837E)
+val TopBarLabelLight = Color(0xFFA4B3AB)
 
 internal val CandleFlowLightColorScheme = lightColorScheme(
     primary = Color(0xFF08775F),
