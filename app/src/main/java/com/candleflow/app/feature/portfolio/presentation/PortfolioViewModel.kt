@@ -42,7 +42,6 @@ class PortfolioViewModel @Inject constructor(
         .retryWhen { cause, attempt ->
             if (cause is CancellationException) throw cause
 
-            emit(PriceState.Offline)
             delay((if (attempt < 3) 1_500L else 10_000L).milliseconds)
             emit(PriceState.Reconnecting)
             true
