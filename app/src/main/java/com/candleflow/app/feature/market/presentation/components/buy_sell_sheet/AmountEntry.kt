@@ -1,12 +1,11 @@
 package com.candleflow.app.feature.market.presentation.components.buy_sell_sheet
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.MaterialTheme
@@ -20,15 +19,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.candleflow.app.feature.market.presentation.state.MarketUiState
 import com.candleflow.app.core.domain.models.TransactionType
+import com.candleflow.app.feature.market.presentation.state.MarketUiState
+
+private val amountValidationPattern = Regex("""[0-9]*(?:\.[0-9]*)?""")
 
 @Composable
 internal fun AmountEntry(
     uiState: MarketUiState,
-    amount: TextFieldState,
-    maxAvailable: Boolean,
-    onUseMax: () -> Unit
+    amount: TextFieldState
 ) {
     val colors = MaterialTheme.colorScheme
     val transactionItem = when (uiState.currentTransactionType) {
@@ -77,29 +76,18 @@ internal fun AmountEntry(
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold
             ),
-            lineLimits = TextFieldLineLimits.SingleLine
+            lineLimits = TextFieldLineLimits.SingleLine,
+            inputTransformation = InputTransformation {
+                if (!amountValidationPattern.matches(asCharSequence())) {
+                    revertAllChanges()
+                }
+            }
         )
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = "Available $availableBalance $transactionItem",
-                fontSize = 11.sp,
-                color = colors.onSurfaceVariant
-            )
-
-            Text(
-                modifier = Modifier.clickable(
-                    enabled = maxAvailable,
-                    onClick = onUseMax
-                ),
-                text = "Use max",
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = if (maxAvailable) colors.primary else colors.onSurfaceVariant
-            )
-        }
+        Text(
+            text = "Available $availableBalance $transactionItem",
+            fontSize = 11.sp,
+            color = colors.onSurfaceVariant
+        )
     }
 }

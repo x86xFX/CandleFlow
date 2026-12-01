@@ -2,6 +2,7 @@ package com.candleflow.app.feature.market.presentation
 
 import android.icu.text.NumberFormat
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -159,6 +160,7 @@ class MarketViewModel @Inject constructor(
 
     private fun onDismissTransactionSheet() {
         if (uiState.value.isTransactionSubmitting) return
+        amount.clearText()
         _uiState.update {
             it.copy(
                 isTransactionSheetOpen = false,

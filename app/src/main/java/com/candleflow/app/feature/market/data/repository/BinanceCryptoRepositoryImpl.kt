@@ -65,7 +65,7 @@ class BinanceCryptoRepositoryImpl(
     }
 
     override fun getTradeStream(): Flow<MarketTicker> = flow {
-        client.wss(urlString = "wss://stream.binance.com:9443/ws/btcusdt@ticker") {
+        client.wss(urlString = "wss://stream.binance.com:443/ws/btcusdt@ticker") {
             for (frame in incoming) {
                 val text = (frame as? Frame.Text)?.readText() ?: continue
                 val json = Json.parseToJsonElement(text).jsonObject

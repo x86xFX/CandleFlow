@@ -84,9 +84,7 @@ private fun BuySellSheetContent(
 
         AmountEntry(
             uiState = uiState,
-            amount = amount,
-            maxAvailable = true,
-            onUseMax = {}
+            amount = amount
         )
 
         val balance = uiState.balancePreview
