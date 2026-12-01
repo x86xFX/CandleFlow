@@ -1,6 +1,8 @@
 package com.candleflow.app.feature.market.domain.models
 
+import com.candleflow.app.core.domain.models.Trade
 import com.candleflow.app.core.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.Wallet
 import java.math.BigDecimal
 import java.math.RoundingMode
 

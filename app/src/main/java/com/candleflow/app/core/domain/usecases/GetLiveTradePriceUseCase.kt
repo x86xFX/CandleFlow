@@ -1,9 +1,9 @@
 package com.candleflow.app.core.domain.usecases
 
+import com.candleflow.app.core.domain.models.TradeFeedState
 import com.candleflow.app.core.domain.repository.LiveTradeRepository
-import com.candleflow.app.feature.market.domain.models.MarketTicker
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 
 class GetLiveTradePriceUseCase(private val repo: LiveTradeRepository) {
-    operator fun invoke(): Flow<MarketTicker> = repo.getTradeStream()
+    operator fun invoke(): StateFlow<TradeFeedState> = repo.getTradeStream()
 }

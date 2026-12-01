@@ -1,8 +1,8 @@
 package com.candleflow.app.core.domain.repository
 
-import com.candleflow.app.feature.market.domain.models.MarketTicker
-import kotlinx.coroutines.flow.Flow
+import com.candleflow.app.core.domain.models.TradeFeedState
+import kotlinx.coroutines.flow.StateFlow
 
 interface LiveTradeRepository {
-    fun getTradeStream(): Flow<MarketTicker>
+    fun getTradeStream(): StateFlow<TradeFeedState>
 }

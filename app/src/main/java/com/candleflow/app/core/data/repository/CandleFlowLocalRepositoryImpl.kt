@@ -8,9 +8,9 @@ import com.candleflow.app.feature.market.data.mapper.toTrade
 import com.candleflow.app.feature.market.data.mapper.toTradeEntity
 import com.candleflow.app.feature.market.data.mapper.toWallet
 import com.candleflow.app.feature.market.data.mapper.toWalletEntity
-import com.candleflow.app.feature.market.domain.models.Trade
+import com.candleflow.app.core.domain.models.Trade
 import com.candleflow.app.core.domain.models.TransactionType
-import com.candleflow.app.feature.market.domain.models.Wallet
+import com.candleflow.app.core.domain.models.Wallet
 import com.candleflow.app.feature.market.domain.models.calculateTrade
 import com.candleflow.app.core.domain.repository.CandleFlowLocalRepository
 import kotlinx.coroutines.flow.Flow

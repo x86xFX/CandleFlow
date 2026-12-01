@@ -1,4 +1,4 @@
-package com.candleflow.app.feature.market.domain.models
+package com.candleflow.app.core.domain.models
 
 import java.math.BigDecimal
 
