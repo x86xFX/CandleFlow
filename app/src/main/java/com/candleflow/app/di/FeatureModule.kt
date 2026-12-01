@@ -2,10 +2,10 @@ package com.candleflow.app.di
 
 import com.candleflow.app.core.data.local.CandleFlowDatabase
 import com.candleflow.app.feature.market.data.local.dao.MarketDao
-import com.candleflow.app.feature.market.data.repository.BinanceCryptoRepositoryImpl
+import com.candleflow.app.feature.market.data.repository.RemoteCandleRepositoryImpl
 import com.candleflow.app.core.data.repository.CandleFlowLocalRepositoryImpl
 import com.candleflow.app.core.data.repository.LiveTradeRepositoryImpl
-import com.candleflow.app.feature.market.domain.repository.BinanceCryptoRepository
+import com.candleflow.app.feature.market.domain.repository.RemoteCandleRepository
 import com.candleflow.app.core.domain.repository.CandleFlowLocalRepository
 import com.candleflow.app.core.domain.repository.LiveTradeRepository
 import com.candleflow.app.feature.market.domain.usecases.GetCandlesUseCase
@@ -29,8 +29,8 @@ object FeatureModule {
     }
 
     @Provides
-    fun provideCandleRepository(client: HttpClient): BinanceCryptoRepository {
-        return BinanceCryptoRepositoryImpl(client)
+    fun provideCandleRepository(client: HttpClient): RemoteCandleRepository {
+        return RemoteCandleRepositoryImpl(client)
     }
 
     @Provides
@@ -44,7 +44,7 @@ object FeatureModule {
     }
 
     @Provides
-    fun provideGetCandleUseCase(repository: BinanceCryptoRepository): GetCandlesUseCase {
+    fun provideGetCandleUseCase(repository: RemoteCandleRepository): GetCandlesUseCase {
         return GetCandlesUseCase(repository)
     }
 

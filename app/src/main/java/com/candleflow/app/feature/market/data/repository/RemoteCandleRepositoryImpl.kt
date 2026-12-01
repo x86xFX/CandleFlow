@@ -4,7 +4,7 @@ import com.candleflow.app.feature.market.data.mapper.toMarketCandle
 import com.candleflow.app.feature.market.data.remote.dto.BinanceKlineDto
 import com.candleflow.app.feature.market.domain.models.HistoryTime
 import com.candleflow.app.feature.market.domain.models.MarketCandle
-import com.candleflow.app.feature.market.domain.repository.BinanceCryptoRepository
+import com.candleflow.app.feature.market.domain.repository.RemoteCandleRepository
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
@@ -15,9 +15,9 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
 import kotlin.coroutines.cancellation.CancellationException
 
-class BinanceCryptoRepositoryImpl(
+class RemoteCandleRepositoryImpl(
     private val client: HttpClient
-) : BinanceCryptoRepository {
+) : RemoteCandleRepository {
 
     override suspend fun getCandles(interval: HistoryTime): Result<List<MarketCandle>> {
         return try {
