@@ -1,7 +1,7 @@
-package com.candleflow.app.feature.market.domain.repository
+package com.candleflow.app.core.domain.repository
 
 import com.candleflow.app.feature.market.domain.models.Trade
-import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.TransactionType
 import com.candleflow.app.feature.market.domain.models.Wallet
 import kotlinx.coroutines.flow.Flow
 import java.math.BigDecimal

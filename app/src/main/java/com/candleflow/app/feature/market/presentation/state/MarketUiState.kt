@@ -3,7 +3,7 @@ package com.candleflow.app.feature.market.presentation.state
 import androidx.compose.runtime.Stable
 import com.candleflow.app.feature.market.domain.models.HistoryTime
 import com.candleflow.app.feature.market.domain.models.MarketCandle
-import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.TransactionType
 import com.candleflow.app.feature.market.domain.models.Wallet
 import com.candleflow.app.feature.market.presentation.models.MarketLivePriceUiModel
 import kotlinx.collections.immutable.PersistentList

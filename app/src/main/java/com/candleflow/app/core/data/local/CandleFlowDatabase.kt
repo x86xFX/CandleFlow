@@ -1,4 +1,4 @@
-package com.candleflow.app.core.data
+package com.candleflow.app.core.data.local
 
 import androidx.room.Database
 import androidx.room.RoomDatabase

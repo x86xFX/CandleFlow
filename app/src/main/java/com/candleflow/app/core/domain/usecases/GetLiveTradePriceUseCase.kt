@@ -1,4 +1,4 @@
-package com.candleflow.app.feature.market.domain.usecases
+package com.candleflow.app.core.domain.usecases
 
 import com.candleflow.app.feature.market.domain.models.MarketTicker
 import com.candleflow.app.feature.market.domain.repository.BinanceCryptoRepository

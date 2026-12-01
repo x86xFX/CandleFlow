@@ -1,7 +1,7 @@
 package com.candleflow.app.feature.market.domain.usecases
 
-import com.candleflow.app.feature.market.domain.models.TransactionType
-import com.candleflow.app.feature.market.domain.repository.CandleFlowLocalRepository
+import com.candleflow.app.core.domain.models.TransactionType
+import com.candleflow.app.core.domain.repository.CandleFlowLocalRepository
 import java.math.BigDecimal
 
 class CompleteTransactionUseCase(

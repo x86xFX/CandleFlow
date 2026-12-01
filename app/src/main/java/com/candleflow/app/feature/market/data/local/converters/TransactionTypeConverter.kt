@@ -1,7 +1,7 @@
 package com.candleflow.app.feature.market.data.local.converters
 
 import androidx.room.TypeConverter
-import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.TransactionType
 
 class TransactionTypeConverter {
     @TypeConverter

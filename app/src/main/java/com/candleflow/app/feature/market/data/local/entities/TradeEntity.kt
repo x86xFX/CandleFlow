@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
 import com.candleflow.app.feature.market.data.local.converters.TransactionTypeConverter
-import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.TransactionType
 
 @Entity(tableName = "trades")
 @TypeConverters(TransactionTypeConverter::class)

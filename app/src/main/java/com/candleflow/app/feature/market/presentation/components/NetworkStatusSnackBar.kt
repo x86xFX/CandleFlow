@@ -17,27 +17,27 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
 import com.candleflow.app.core.presentation.util.alertDescription
 import com.candleflow.app.core.presentation.util.alertLabel
+import com.candleflow.app.core.domain.models.ConnectionStatus
 
 @Composable
 fun NetworkStatusSnackBar(
-    status: MarketConnectionStatus?,
+    status: ConnectionStatus?,
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
     val (containerColor, contentColor) = when(status) {
-        MarketConnectionStatus.RECONNECTING -> colors.tertiaryContainer to colors.onTertiaryContainer
-        MarketConnectionStatus.OFFLINE -> colors.errorContainer to colors.onErrorContainer
+        ConnectionStatus.RECONNECTING -> colors.tertiaryContainer to colors.onTertiaryContainer
+        ConnectionStatus.OFFLINE -> colors.errorContainer to colors.onErrorContainer
         else -> Color.Unspecified to Color.Unspecified
     }
 
     AnimatedVisibility(
-        visible = status != null && status != MarketConnectionStatus.LIVE
+        visible = status != null && status != ConnectionStatus.LIVE
     ) {
         Column(modifier = modifier) {
-            if (status == MarketConnectionStatus.RECONNECTING) {
+            if (status == ConnectionStatus.RECONNECTING) {
                 LinearProgressIndicator(
                     modifier = Modifier
                         .fillMaxWidth()
