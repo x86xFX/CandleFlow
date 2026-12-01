@@ -16,7 +16,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.candleflow.app.core.presentation.theme.CandleFlowTheme
-import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.TransactionType
 
 @Composable
 fun BuySellButtons(

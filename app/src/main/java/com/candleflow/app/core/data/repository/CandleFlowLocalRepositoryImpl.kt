@@ -1,7 +1,7 @@
-package com.candleflow.app.feature.market.data.repository
+package com.candleflow.app.core.data.repository
 
 import androidx.room.withTransaction
-import com.candleflow.app.core.data.CandleFlowDatabase
+import com.candleflow.app.core.data.local.CandleFlowDatabase
 import com.candleflow.app.feature.market.data.local.dao.MarketDao
 import com.candleflow.app.feature.market.data.local.entities.WalletEntity
 import com.candleflow.app.feature.market.data.mapper.toTrade
@@ -9,10 +9,10 @@ import com.candleflow.app.feature.market.data.mapper.toTradeEntity
 import com.candleflow.app.feature.market.data.mapper.toWallet
 import com.candleflow.app.feature.market.data.mapper.toWalletEntity
 import com.candleflow.app.feature.market.domain.models.Trade
-import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.TransactionType
 import com.candleflow.app.feature.market.domain.models.Wallet
 import com.candleflow.app.feature.market.domain.models.calculateTrade
-import com.candleflow.app.feature.market.domain.repository.CandleFlowLocalRepository
+import com.candleflow.app.core.domain.repository.CandleFlowLocalRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.math.BigDecimal

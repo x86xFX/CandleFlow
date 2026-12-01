@@ -9,18 +9,18 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.candleflow.app.core.domain.models.ConnectionStatus
 import com.candleflow.app.feature.market.domain.models.HistoryTime
 import com.candleflow.app.feature.market.domain.usecases.GetCandlesUseCase
-import com.candleflow.app.feature.market.domain.usecases.GetLiveTradePriceUseCase
+import com.candleflow.app.core.domain.usecases.GetLiveTradePriceUseCase
 import com.candleflow.app.feature.market.presentation.events.MarketUiEvents
-import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
 import com.candleflow.app.feature.market.presentation.models.MarketLivePriceUiModel
 import com.candleflow.app.feature.market.presentation.models.PriceTrend
 import com.candleflow.app.feature.market.presentation.state.MarketUiState
-import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.TransactionType
 import com.candleflow.app.feature.market.domain.models.calculateTrade
 import com.candleflow.app.feature.market.domain.usecases.CompleteTransactionUseCase
-import com.candleflow.app.feature.market.domain.usecases.GetWalletUseCase
+import com.candleflow.app.core.domain.usecases.GetWalletUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
@@ -92,7 +92,7 @@ class MarketViewModel @Inject constructor(
         if (
             enteredAmount == null ||
             executionPrice == null ||
-            state.liveData?.connectionStatus != MarketConnectionStatus.LIVE
+            state.liveData?.connectionStatus != ConnectionStatus.LIVE
         ) {
             _uiState.update { it.copy(transactionError = "Enter an amount while the price is live") }
             return
@@ -201,7 +201,7 @@ class MarketViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         liveData = it.liveData?.copy(
-                            connectionStatus = MarketConnectionStatus.RECONNECTING
+                            connectionStatus = ConnectionStatus.RECONNECTING
                         )
                     )
                 }
@@ -238,7 +238,7 @@ class MarketViewModel @Inject constructor(
                             priceText = formattedPrice,
                             changeText = changeText,
                             trend = trend,
-                            connectionStatus = MarketConnectionStatus.LIVE
+                            connectionStatus = ConnectionStatus.LIVE
                         )
                     )
                 }
@@ -270,7 +270,7 @@ class MarketViewModel @Inject constructor(
         val entered = enteredAmount.toBigDecimalOrNull()
 
         val result = if (wallet != null && livePrice != null && entered != null &&
-            liveData?.connectionStatus == MarketConnectionStatus.LIVE
+            liveData?.connectionStatus == ConnectionStatus.LIVE
         ) {
             runCatching {
                 val (walletAfter, trade) = wallet.calculateTrade(

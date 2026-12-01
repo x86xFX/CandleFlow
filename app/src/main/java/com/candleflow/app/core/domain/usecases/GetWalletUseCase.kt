@@ -1,7 +1,7 @@
-package com.candleflow.app.feature.market.domain.usecases
+package com.candleflow.app.core.domain.usecases
 
 import com.candleflow.app.feature.market.domain.models.Wallet
-import com.candleflow.app.feature.market.domain.repository.CandleFlowLocalRepository
+import com.candleflow.app.core.domain.repository.CandleFlowLocalRepository
 import kotlinx.coroutines.flow.Flow
 
 class GetWalletUseCase(

@@ -1,24 +1,24 @@
 package com.candleflow.app.core.presentation.util
 
-import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
+import com.candleflow.app.core.domain.models.ConnectionStatus
 
-val MarketConnectionStatus.label: String
+val ConnectionStatus.label: String
     get() = when (this) {
-        MarketConnectionStatus.LIVE -> "Live"
-        MarketConnectionStatus.RECONNECTING -> "Reconnecting"
-        MarketConnectionStatus.OFFLINE -> "Offline"
+        ConnectionStatus.LIVE -> "Live"
+        ConnectionStatus.RECONNECTING -> "Reconnecting"
+        ConnectionStatus.OFFLINE -> "Offline"
     }
 
-val MarketConnectionStatus?.alertLabel: String
+val ConnectionStatus?.alertLabel: String
     get() = when (this) {
-        MarketConnectionStatus.RECONNECTING -> "Reconnecting..."
-        MarketConnectionStatus.OFFLINE -> "Offline"
+        ConnectionStatus.RECONNECTING -> "Reconnecting..."
+        ConnectionStatus.OFFLINE -> "Offline"
         else -> ""
     }
 
-val MarketConnectionStatus?.alertDescription: String
+val ConnectionStatus?.alertDescription: String
     get() = when (this) {
-        MarketConnectionStatus.RECONNECTING -> "Balances available · Trading paused"
-        MarketConnectionStatus.OFFLINE -> "Last saved market view · Trading paused"
+        ConnectionStatus.RECONNECTING -> "Balances available · Trading paused"
+        ConnectionStatus.OFFLINE -> "Last saved market view · Trading paused"
         else -> ""
     }

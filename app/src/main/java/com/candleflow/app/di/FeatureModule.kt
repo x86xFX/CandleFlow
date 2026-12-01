@@ -1,15 +1,16 @@
 package com.candleflow.app.di
 
-import com.candleflow.app.core.data.CandleFlowDatabase
+import com.candleflow.app.core.data.local.CandleFlowDatabase
 import com.candleflow.app.feature.market.data.local.dao.MarketDao
 import com.candleflow.app.feature.market.data.repository.BinanceCryptoRepositoryImpl
-import com.candleflow.app.feature.market.data.repository.CandleFlowLocalRepositoryImpl
+import com.candleflow.app.core.data.repository.CandleFlowLocalRepositoryImpl
 import com.candleflow.app.feature.market.domain.repository.BinanceCryptoRepository
-import com.candleflow.app.feature.market.domain.repository.CandleFlowLocalRepository
+import com.candleflow.app.core.domain.repository.CandleFlowLocalRepository
 import com.candleflow.app.feature.market.domain.usecases.GetCandlesUseCase
 import com.candleflow.app.feature.market.domain.usecases.CompleteTransactionUseCase
-import com.candleflow.app.feature.market.domain.usecases.GetLiveTradePriceUseCase
-import com.candleflow.app.feature.market.domain.usecases.GetWalletUseCase
+import com.candleflow.app.core.domain.usecases.GetLiveTradePriceUseCase
+import com.candleflow.app.core.domain.usecases.GetWalletUseCase
+import com.candleflow.app.feature.portfolio.domain.usecases.GetTradesUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -18,7 +19,7 @@ import io.ktor.client.HttpClient
 
 @Module
 @InstallIn(SingletonComponent::class)
-object MarketModule {
+object FeatureModule {
 
     @Provides
     fun provideMarketDao(db: CandleFlowDatabase): MarketDao {
@@ -53,5 +54,10 @@ object MarketModule {
     @Provides
     fun provideCompleteTransactionUseCase(repository: CandleFlowLocalRepository): CompleteTransactionUseCase {
         return CompleteTransactionUseCase(repository)
+    }
+
+    @Provides
+    fun provideGetTradesUseCase(repository: CandleFlowLocalRepository): GetTradesUseCase {
+        return GetTradesUseCase(repository)
     }
 }

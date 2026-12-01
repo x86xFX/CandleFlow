@@ -13,11 +13,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.candleflow.app.feature.market.presentation.models.MarketConnectionStatus
 import com.candleflow.app.feature.market.presentation.models.MarketLivePriceUiModel
 import com.candleflow.app.feature.market.presentation.models.PriceTrend
 import com.candleflow.app.core.presentation.theme.CandleFlowTheme
 import com.candleflow.app.core.presentation.util.label
+import com.candleflow.app.core.domain.models.ConnectionStatus
 
 @Composable
 fun MarketPreviewDetails(
@@ -93,7 +93,7 @@ fun MarketPreviewDetails(
                     overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.Medium,
                     fontSize = 11.sp,
-                    color = if (data.connectionStatus == MarketConnectionStatus.LIVE)
+                    color = if (data.connectionStatus == ConnectionStatus.LIVE)
                         trendColor
                     else colors.onSurfaceVariant
                 )
@@ -111,7 +111,7 @@ private fun MarketPreviewDetailsRaisingPreview() {
                 priceText = "96,053",
                 changeText = "2.56",
                 trend = PriceTrend.UP,
-                connectionStatus = MarketConnectionStatus.LIVE
+                connectionStatus = ConnectionStatus.LIVE
             )
         )
     }
@@ -126,7 +126,7 @@ private fun MarketPreviewFallingPreview() {
                 priceText = "96,053",
                 changeText = "2.56",
                 trend = PriceTrend.UP,
-                connectionStatus = MarketConnectionStatus.RECONNECTING
+                connectionStatus = ConnectionStatus.RECONNECTING
             )
         )
     }

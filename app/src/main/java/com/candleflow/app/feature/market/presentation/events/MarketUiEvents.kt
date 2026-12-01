@@ -2,7 +2,7 @@ package com.candleflow.app.feature.market.presentation.events
 
 import androidx.compose.runtime.Immutable
 import com.candleflow.app.feature.market.domain.models.HistoryTime
-import com.candleflow.app.feature.market.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.TransactionType
 
 @Immutable
 sealed interface MarketUiEvents {
