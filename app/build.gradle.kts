@@ -27,7 +27,6 @@ android {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }
@@ -72,7 +71,6 @@ dependencies {
     implementation(ktorLibs.client.logging)
     implementation(ktorLibs.client.websockets)
     implementation(ktorLibs.serialization.kotlinx.json)
-    implementation(libs.logback.classic)
 
     implementation(libs.androidx.core.splashscreen)
 
