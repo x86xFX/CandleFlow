@@ -77,6 +77,7 @@ class MarketViewModel @Inject constructor(
             MarketUiEvents.OnDismissTransactionSheet -> onDismissTransactionSheet()
             is MarketUiEvents.OnOpenTransactionSheet -> onTransactionSheetChange(events.type)
             MarketUiEvents.OnTransaction -> onTransaction()
+            MarketUiEvents.OnChartNetworkAvailable -> onChartNetworkAvailable()
         }
     }
 
@@ -163,6 +164,15 @@ class MarketViewModel @Inject constructor(
                 currentTransactionType = TransactionType.BUY,
                 transactionError = null
             )
+        }
+    }
+
+    private fun onChartNetworkAvailable() {
+        val state = _uiState.value
+        if (initialCandleJob?.isActive == true) return
+
+        if (state.hasCandleError || state.candles.isEmpty()) {
+            loadCandles(state.currentFilter)
         }
     }
 
