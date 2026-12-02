@@ -63,7 +63,7 @@ internal fun TradeCardUi(
         TradeBreakdown(
             modifier = Modifier.fillMaxWidth(),
             label = "After trade",
-            valueLabel = "${trade.usdBalanceAfterPurchase.toPlainString()} · ${trade.btcBalanceAfterPurchase.toPlainString()}"
+            valueLabel = "$${trade.usdBalanceAfterPurchase.toPlainString()} | ${trade.btcBalanceAfterPurchase.toPlainString()} BTC"
         )
     }
 }

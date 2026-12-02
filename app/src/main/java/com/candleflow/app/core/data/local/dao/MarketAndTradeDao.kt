@@ -1,15 +1,15 @@
-package com.candleflow.app.feature.market.data.local.dao
+package com.candleflow.app.core.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
-import com.candleflow.app.feature.market.data.local.entities.TradeEntity
-import com.candleflow.app.feature.market.data.local.entities.WalletEntity
+import com.candleflow.app.core.data.local.entities.TradeEntity
+import com.candleflow.app.core.data.local.entities.WalletEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface MarketDao {
+interface MarketAndTradeDao {
     @Query("SELECT * FROM wallet WHERE id = 1")
     fun getWallet(): Flow<WalletEntity>
 

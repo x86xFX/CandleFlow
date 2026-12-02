@@ -47,8 +47,7 @@ fun PriceChart(
     candles: PersistentList<MarketCandle>,
     currentFilter: HistoryTime,
     onFilterChange: (HistoryTime) -> Unit,
-    modifier: Modifier = Modifier,
-    isLoading: Boolean = false
+    modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
 
@@ -169,7 +168,7 @@ fun PriceChart(
                 ),
                 modelProducer = modelProducer
             )
-        } else if (isLoading) {
+        } else {
             PriceChartShimmer()
         }
     }

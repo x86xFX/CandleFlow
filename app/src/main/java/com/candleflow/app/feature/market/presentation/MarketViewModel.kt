@@ -169,7 +169,6 @@ class MarketViewModel @Inject constructor(
 
     private fun onChartNetworkAvailable() {
         val state = _uiState.value
-        if (initialCandleJob?.isActive == true) return
 
         if (state.hasCandleError || state.candles.isEmpty()) {
             loadCandles(state.currentFilter)

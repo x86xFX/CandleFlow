@@ -1,7 +1,7 @@
 package com.candleflow.app.di
 
 import com.candleflow.app.core.data.local.CandleFlowDatabase
-import com.candleflow.app.feature.market.data.local.dao.MarketDao
+import com.candleflow.app.core.data.local.dao.MarketAndTradeDao
 import com.candleflow.app.feature.market.data.repository.RemoteCandleRepositoryImpl
 import com.candleflow.app.core.data.repository.CandleFlowLocalRepositoryImpl
 import com.candleflow.app.core.data.repository.LiveTradeRepositoryImpl
@@ -12,7 +12,7 @@ import com.candleflow.app.feature.market.domain.usecases.GetCandlesUseCase
 import com.candleflow.app.feature.market.domain.usecases.CompleteTransactionUseCase
 import com.candleflow.app.core.domain.usecases.GetLiveTradePriceUseCase
 import com.candleflow.app.core.domain.usecases.GetWalletUseCase
-import com.candleflow.app.feature.portfolio.domain.usecases.GetTradesUseCase
+import com.candleflow.app.feature.activity.domain.usecases.GetTradesUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,7 +25,7 @@ import javax.inject.Singleton
 object FeatureModule {
 
     @Provides
-    fun provideMarketDao(db: CandleFlowDatabase): MarketDao {
+    fun provideMarketDao(db: CandleFlowDatabase): MarketAndTradeDao {
         return db.marketDao()
     }
 

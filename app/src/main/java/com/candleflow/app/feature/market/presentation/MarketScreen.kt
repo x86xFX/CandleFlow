@@ -49,7 +49,6 @@ fun MarketScreen(
 
             PriceChart(
                 candles = uiState.candles,
-                isLoading = uiState.isCandleLoading,
                 currentFilter = uiState.currentFilter,
                 onFilterChange = onFilterChange
             )

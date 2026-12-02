@@ -1,4 +1,4 @@
-package com.candleflow.app.feature.market.data.local.entities
+package com.candleflow.app.core.data.local.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
