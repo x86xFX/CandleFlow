@@ -2,8 +2,8 @@ package com.candleflow.app.feature.market.presentation.components.buy_sell_sheet
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,7 +21,7 @@ internal fun OrderDetailRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(25.dp),
+            .defaultMinSize(minHeight = 25.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {

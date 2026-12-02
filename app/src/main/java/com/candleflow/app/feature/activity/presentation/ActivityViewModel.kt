@@ -1,9 +1,9 @@
-package com.candleflow.app.feature.portfolio.presentation
+package com.candleflow.app.feature.activity.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.candleflow.app.feature.activity.presentation.state.ActivityUiState
-import com.candleflow.app.feature.portfolio.domain.usecases.GetTradesUseCase
+import com.candleflow.app.feature.activity.domain.usecases.GetTradesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.SharingStarted

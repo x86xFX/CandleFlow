@@ -18,7 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.candleflow.app.feature.market.domain.models.Trade
+import com.candleflow.app.core.domain.models.Trade
 import com.candleflow.app.core.domain.models.TransactionType
 
 @Composable
@@ -63,7 +63,7 @@ internal fun TradeCardUi(
         TradeBreakdown(
             modifier = Modifier.fillMaxWidth(),
             label = "After trade",
-            valueLabel = "${trade.usdBalanceAfterPurchase.toPlainString()} · ${trade.btcBalanceAfterPurchase.toPlainString()}"
+            valueLabel = "$${trade.usdBalanceAfterPurchase.toPlainString()} | ${trade.btcBalanceAfterPurchase.toPlainString()} BTC"
         )
     }
 }

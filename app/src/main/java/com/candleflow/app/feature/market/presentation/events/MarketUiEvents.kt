@@ -7,8 +7,8 @@ import com.candleflow.app.core.domain.models.TransactionType
 @Immutable
 sealed interface MarketUiEvents {
     data class OnChartFilterChange(val time: HistoryTime) : MarketUiEvents
-    data object OnSubscribeLivePriceChange : MarketUiEvents
     data class OnOpenTransactionSheet(val type: TransactionType) : MarketUiEvents
     data object OnDismissTransactionSheet : MarketUiEvents
+    data object OnChartNetworkAvailable : MarketUiEvents
     data object OnTransaction : MarketUiEvents
 }

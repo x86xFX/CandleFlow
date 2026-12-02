@@ -1,6 +1,8 @@
 package com.candleflow.app.feature.market.domain.models
 
+import com.candleflow.app.core.domain.models.Trade
 import com.candleflow.app.core.domain.models.TransactionType
+import com.candleflow.app.core.domain.models.Wallet
 import java.math.BigDecimal
 import java.math.RoundingMode
 
@@ -16,12 +18,14 @@ fun Wallet.calculateTrade(
 
     val (btcQuantity, usdAmount) = when (type) {
         TransactionType.BUY -> {
+            require(enteredAmount <= usdBalance) { "You don't have enough USD." }
             val quantity = enteredAmount.divide(executionPrice, 8, RoundingMode.DOWN)
             require(quantity.signum() > 0) { "Amount is too small to buy BTC" }
             quantity to enteredAmount
         }
 
         TransactionType.SELL -> {
+            require(enteredAmount <= btcBalance) { "You don't have enough BTC." }
             val proceeds = enteredAmount.multiply(executionPrice).setScale(2, RoundingMode.DOWN)
             enteredAmount to proceeds
         }

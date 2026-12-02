@@ -1,7 +1,7 @@
-package com.candleflow.app.feature.market.data.mapper
+package com.candleflow.app.core.data.local.mapper
 
-import com.candleflow.app.feature.market.data.local.entities.TradeEntity
-import com.candleflow.app.feature.market.domain.models.Trade
+import com.candleflow.app.core.data.local.entities.TradeEntity
+import com.candleflow.app.core.domain.models.Trade
 import java.math.BigDecimal
 
 fun TradeEntity.toTrade(): Trade {

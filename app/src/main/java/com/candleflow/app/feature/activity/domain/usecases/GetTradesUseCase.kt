@@ -1,6 +1,6 @@
-package com.candleflow.app.feature.portfolio.domain.usecases
+package com.candleflow.app.feature.activity.domain.usecases
 
-import com.candleflow.app.feature.market.domain.models.Trade
+import com.candleflow.app.core.domain.models.Trade
 import com.candleflow.app.core.domain.repository.CandleFlowLocalRepository
 import kotlinx.coroutines.flow.Flow
 

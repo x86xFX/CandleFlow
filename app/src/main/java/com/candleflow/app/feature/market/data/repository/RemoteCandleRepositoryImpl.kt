@@ -1,31 +1,23 @@
 package com.candleflow.app.feature.market.data.repository
 
-import com.candleflow.app.feature.market.data.remote.dto.BinanceKlineDto
 import com.candleflow.app.feature.market.data.mapper.toMarketCandle
+import com.candleflow.app.feature.market.data.remote.dto.BinanceKlineDto
 import com.candleflow.app.feature.market.domain.models.HistoryTime
 import com.candleflow.app.feature.market.domain.models.MarketCandle
-import com.candleflow.app.feature.market.domain.models.MarketTicker
-import com.candleflow.app.feature.market.domain.repository.BinanceCryptoRepository
+import com.candleflow.app.feature.market.domain.repository.RemoteCandleRepository
 import io.ktor.client.HttpClient
-import io.ktor.client.plugins.websocket.wss
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.statement.bodyAsText
-import io.ktor.websocket.Frame
-import io.ktor.websocket.readText
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
-import java.math.BigDecimal
 import kotlin.coroutines.cancellation.CancellationException
 
-class BinanceCryptoRepositoryImpl(
+class RemoteCandleRepositoryImpl(
     private val client: HttpClient
-) : BinanceCryptoRepository {
+) : RemoteCandleRepository {
 
     override suspend fun getCandles(interval: HistoryTime): Result<List<MarketCandle>> {
         return try {
@@ -61,23 +53,6 @@ class BinanceCryptoRepositoryImpl(
 
         } catch (e: Exception) {
             Result.failure(e)
-        }
-    }
-
-    override fun getTradeStream(): Flow<MarketTicker> = flow {
-        client.wss(urlString = "wss://stream.binance.com:9443/ws/btcusdt@ticker") {
-            for (frame in incoming) {
-                val text = (frame as? Frame.Text)?.readText() ?: continue
-                val json = Json.parseToJsonElement(text).jsonObject
-
-                emit(
-                    MarketTicker(
-                        price = BigDecimal(json.getValue("c").jsonPrimitive.content),
-                        changePercent24h = BigDecimal(json.getValue("P").jsonPrimitive.content),
-                        eventTimeMillis = json.getValue("E").jsonPrimitive.long
-                    )
-                )
-            }
         }
     }
 }

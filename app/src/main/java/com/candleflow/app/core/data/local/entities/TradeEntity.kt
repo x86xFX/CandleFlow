@@ -1,9 +1,9 @@
-package com.candleflow.app.feature.market.data.local.entities
+package com.candleflow.app.core.data.local.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
-import com.candleflow.app.feature.market.data.local.converters.TransactionTypeConverter
+import com.candleflow.app.core.data.local.converters.TransactionTypeConverter
 import com.candleflow.app.core.domain.models.TransactionType
 
 @Entity(tableName = "trades")

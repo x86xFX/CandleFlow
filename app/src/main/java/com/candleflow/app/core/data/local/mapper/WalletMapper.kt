@@ -1,7 +1,7 @@
-package com.candleflow.app.feature.market.data.mapper
+package com.candleflow.app.core.data.local.mapper
 
-import com.candleflow.app.feature.market.data.local.entities.WalletEntity
-import com.candleflow.app.feature.market.domain.models.Wallet
+import com.candleflow.app.core.data.local.entities.WalletEntity
+import com.candleflow.app.core.domain.models.Wallet
 import java.math.BigDecimal
 
 fun WalletEntity.toWallet(): Wallet {
