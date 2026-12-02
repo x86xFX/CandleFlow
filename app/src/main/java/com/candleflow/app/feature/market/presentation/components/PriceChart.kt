@@ -69,10 +69,12 @@ fun PriceChart(
                 color = colors.onBackground
             )
 
-            ChartFilter(
-                currentTime = currentFilter,
-                onFilterChange = onFilterChange
-            )
+            if (candles.isNotEmpty()) {
+                ChartFilter(
+                    currentTime = currentFilter,
+                    onFilterChange = onFilterChange
+                )
+            }
         }
 
         if (candles.isNotEmpty()) {
