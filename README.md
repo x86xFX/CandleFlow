@@ -33,6 +33,12 @@ Open the project root in Android Studio, sync Gradle, select the `app` run confi
 
 The assessment APK belongs in the repository's root `dist/` directory. If you're building from source, use the Gradle output path above.
 
+## Endpoints used
+```
+wss://stream.binance.com:9443/ws/btcusdt@ticker
+https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h
+```
+
 ## Network troubleshooting
 
 Internet access is needed for the chart and live prices. When the app detects a loss of its live feed, trading is paused. Saved trades remain on the device.
