@@ -3,12 +3,14 @@
 ## Screenshots
 
 <p>
-  <a href="https://github.com/user-attachments/assets/1662a8e3-c84a-4742-8e52-ec9820c976a5"><img width="140" alt="CandleFlow screenshot 1" src="https://github.com/user-attachments/assets/1662a8e3-c84a-4742-8e52-ec9820c976a5"></a>
-  <a href="https://github.com/user-attachments/assets/5bfb494b-55fd-4faf-81c8-0ed30ebcf521"><img width="140" alt="CandleFlow screenshot 2" src="https://github.com/user-attachments/assets/5bfb494b-55fd-4faf-81c8-0ed30ebcf521"></a>
-  <a href="https://github.com/user-attachments/assets/26761a33-546f-48c4-b04f-6b4b0353b400"><img width="140" alt="CandleFlow screenshot 3" src="https://github.com/user-attachments/assets/26761a33-546f-48c4-b04f-6b4b0353b400"></a>
-  <a href="https://github.com/user-attachments/assets/e412e6c9-2e06-4812-9d02-804f838e6b5b"><img width="140" alt="CandleFlow screenshot 4" src="https://github.com/user-attachments/assets/e412e6c9-2e06-4812-9d02-804f838e6b5b"></a>
-  <a href="https://github.com/user-attachments/assets/676af91e-22ed-44c0-a5a8-f97718a3eb10"><img width="140" alt="CandleFlow screenshot 5" src="https://github.com/user-attachments/assets/676af91e-22ed-44c0-a5a8-f97718a3eb10"></a>
+  <a href="https://github.com/user-attachments/assets/c643f321-f500-4814-a485-4e6ca5cad1d4"><img width="140" alt="CandleFlow screenshot 1" src="https://github.com/user-attachments/assets/c643f321-f500-4814-a485-4e6ca5cad1d4"></a>
+  <a href="https://github.com/user-attachments/assets/96c34a4d-3ac1-42e2-b061-9e412eeb3fa1"><img width="140" alt="CandleFlow screenshot 2" src="https://github.com/user-attachments/assets/96c34a4d-3ac1-42e2-b061-9e412eeb3fa1"></a>
+  <a href="https://github.com/user-attachments/assets/68f84827-7b2c-4775-b371-6606d96489f4"><img width="140" alt="CandleFlow screenshot 3" src="https://github.com/user-attachments/assets/68f84827-7b2c-4775-b371-6606d96489f4"></a>
+  <a href="https://github.com/user-attachments/assets/5da986ef-55a0-4c0c-ab5f-a63ff1412828"><img width="140" alt="CandleFlow screenshot 4" src="https://github.com/user-attachments/assets/5da986ef-55a0-4c0c-ab5f-a63ff1412828"></a>
+  <a href="https://github.com/user-attachments/assets/172a48b6-92c5-4f78-99ab-fc3cafb0a966"><img width="140" alt="CandleFlow screenshot 5" src="https://github.com/user-attachments/assets/172a48b6-92c5-4f78-99ab-fc3cafb0a966"></a>
+  <a href="https://github.com/user-attachments/assets/c2db31d7-8517-4376-ad9f-c3ecd0152619"><img width="140" alt="CandleFlow screenshot 6" src="https://github.com/user-attachments/assets/c2db31d7-8517-4376-ad9f-c3ecd0152619"></a>
 </p>
+
 
 CandleFlow is a native Android paper trading app for BTC/USD. A new wallet starts with **$10,000 USD and 0 BTC**. All orders are simulated on the device with virtual funds.
 
