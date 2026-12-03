@@ -76,6 +76,8 @@ dependencies {
 
     implementation(libs.kotlinx.collections.immutable)
 
+    implementation(libs.androidx.compose.ui.text.google.fonts)
+
     implementation(libs.vico.compose)
     implementation(libs.vico.compose.m3)
 

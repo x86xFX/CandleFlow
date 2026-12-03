@@ -3,32 +3,43 @@ package com.candleflow.app.core.presentation.theme
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.googlefonts.Font
+import androidx.compose.ui.text.googlefonts.GoogleFont
+import com.candleflow.app.R
 
-// Set of Material typography styles to start with
+val provider = GoogleFont.Provider(
+    providerAuthority = "com.google.android.gms.fonts",
+    providerPackage = "com.google.android.gms",
+    certificates = R.array.com_google_android_gms_fonts_certs
+)
+
+private val fontName = GoogleFont("Montserrat")
+
+private val montserratFontFamily = FontFamily(
+    Font(
+        googleFont = fontName,
+        fontProvider = provider
+    )
+)
+
+private val defaults = Typography()
+
+private fun TextStyle.withMontserrat() = copy(fontFamily = montserratFontFamily)
+
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    displayLarge = defaults.displayLarge.withMontserrat(),
+    displayMedium = defaults.displayMedium.withMontserrat(),
+    displaySmall = defaults.displaySmall.withMontserrat(),
+    headlineLarge = defaults.headlineLarge.withMontserrat(),
+    headlineMedium = defaults.headlineMedium.withMontserrat(),
+    headlineSmall = defaults.headlineSmall.withMontserrat(),
+    titleLarge = defaults.titleLarge.withMontserrat(),
+    titleMedium = defaults.titleMedium.withMontserrat(),
+    titleSmall = defaults.titleSmall.withMontserrat(),
+    bodyLarge = defaults.bodyLarge.withMontserrat(),
+    bodyMedium = defaults.bodyMedium.withMontserrat(),
+    bodySmall = defaults.bodySmall.withMontserrat(),
+    labelLarge = defaults.labelLarge.withMontserrat(),
+    labelMedium = defaults.labelMedium.withMontserrat(),
+    labelSmall = defaults.labelSmall.withMontserrat()
 )

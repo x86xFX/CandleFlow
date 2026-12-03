@@ -14,9 +14,11 @@ kotlin = "2.4.21"
 composeBom = "2026.11.01"
 hilt = "2.60.1"
 ksp = "2.3.14"
+uiTextGoogleFonts = "1.13.1"
 vico = "3.3.1"
 
 [libraries]
+androidx-compose-ui-text-google-fonts = { module = "androidx.compose.ui:ui-text-google-fonts", version.ref = "uiTextGoogleFonts" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "splashscreen" }
 androidx-hilt-lifecycle-viewmodel-compose = { module = "androidx.hilt:hilt-lifecycle-viewmodel-compose", version.ref = "hiltCompose" }
