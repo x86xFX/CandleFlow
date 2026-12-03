@@ -8,7 +8,6 @@
   <a href="https://github.com/user-attachments/assets/68f84827-7b2c-4775-b371-6606d96489f4"><img width="140" alt="CandleFlow screenshot 3" src="https://github.com/user-attachments/assets/68f84827-7b2c-4775-b371-6606d96489f4"></a>
   <a href="https://github.com/user-attachments/assets/5da986ef-55a0-4c0c-ab5f-a63ff1412828"><img width="140" alt="CandleFlow screenshot 4" src="https://github.com/user-attachments/assets/5da986ef-55a0-4c0c-ab5f-a63ff1412828"></a>
   <a href="https://github.com/user-attachments/assets/172a48b6-92c5-4f78-99ab-fc3cafb0a966"><img width="140" alt="CandleFlow screenshot 5" src="https://github.com/user-attachments/assets/172a48b6-92c5-4f78-99ab-fc3cafb0a966"></a>
-  <a href="https://github.com/user-attachments/assets/c2db31d7-8517-4376-ad9f-c3ecd0152619"><img width="140" alt="CandleFlow screenshot 6" src="https://github.com/user-attachments/assets/c2db31d7-8517-4376-ad9f-c3ecd0152619"></a>
 </p>
 
 
